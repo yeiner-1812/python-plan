@@ -924,6 +924,43 @@ print(buscar_precio("arroz", {"pan": 500, "leche": 3000})) """
 print (reves("hola")) """
 
 
+def calcular(edad, estudiante):
+    if edad <= 5 and estudiante == "s":
+        precio = 0
+    elif edad > 62:
+        precio = 1500
+    elif edad > 70 and estudiante == "n":
+        precio = 1000
+    else:
+        precio = 2800
+
+    return f"{precio}"
+
+
+print(calcular(3, "s"))
+print(calcular(20, "s")) 
+print(calcular(70, "n"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
