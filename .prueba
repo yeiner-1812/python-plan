@@ -1,0 +1,439 @@
+
+edad = int(input("edad: "))
+estudiante = input("Es estudiante S/N: ").lower()
+
+if edad < 5:
+    valor = 0
+elif estudiante == "s":
+    valor = 1500
+elif edad > 62:
+    valor = 1000
+else:
+    valor = 2800
+
+print(f"Valor del pasaje: {valor}")
+
+
+
+
+
+
+num1 = int(input("ingrese el primer numero "))
+num2 = int(input("ingrese el segundo numero "))
+
+opcion = int(input("que quieres hacer: 1. suma: 2. Resta: 3 Multiplicacion: 4. Division "))
+
+
+if opcion == 1:
+    print (num1 + num2)
+elif opcion == 2:
+    print (num1 - num2)
+elif opcion == 3:
+    print (num1 * num2)
+elif opcion == 4:
+    if num2 == 0:
+        print("No se puede dividir entre 0")
+    else:
+        print(f"Resultado: {num1 / num2}")
+else:
+    print("Operación inválida")
+
+
+
+
+claveCorrecta = "cadena2026"
+intento = 3
+acceso = False
+
+
+while intento > 0 and acceso == False:
+    clave = input("ingresa clave")
+
+    if clave == claveCorrecta:
+        print ("Bienveido")
+        acceso = True
+
+    else: 
+        intento = intento - 1 
+        print(f"Clave incorrecta. Te quedan {intento} intentos")
+if acceso == False:
+    print ("Cuenta bloqueada")
+
+
+
+
+
+num = int(input("ingrese un numero"))
+
+positivo = 0
+negativo = 0
+suma = 0
+bandera = False
+
+while bandera == False and num != 0:
+    num = int(input("ingrese un numero"))
+
+    if num > 0: 
+        positivo = positivo + 1
+        suma = suma + num
+    elif num == 0:
+        bandera = True
+    else: negativo = negativo + 1
+
+print (f"negativos {negativo}")
+print (f"positivos {positivo}")
+print (f"SUMA de positivos {suma}")
+
+
+
+
+""" tabla = int(input("ingrese el numero de la tabla que quiere ver 1- 10: "))
+
+
+for i in range(1, 11):
+    resultado = tabla * i
+    print (f"{tabla} X {i} = {resultado}") """
+
+
+
+aprendices = int(input("ingrese la cantidad de aprendices "))
+
+suma = 0
+aprobados = 0
+alta = 0
+
+for i in range (1, aprendices + 1):
+
+    nota = float(input(f"ingrese la nota del aprendiz {i}: "))
+
+    suma = suma + nota
+    if nota >= 3.0:
+        aprobados = aprobados + 1
+
+    if nota > alta:
+        alta = nota
+
+promedio = suma / aprendices
+print (f"aprobados {aprobados}")
+print (f"promedio {promedio}")
+print (f"nota mas alta {alta}")
+
+    
+""" ventas = ["Yeiner", "Yuliana", "Luis"]
+
+print(ventas[1])
+
+
+numeros= []
+
+for i in range (1,4):
+    num= int(input("ingresa un numero"))
+    numeros.append(num)
+
+print (numeros)
+
+
+
+ventas = [100, 200, 300]
+acumulador = 0
+
+for i in ventas:
+    acumulador = acumulador + i 
+
+print(acumulador)
+
+
+ """
+
+
+
+
+
+
+ventas = []
+total = 0
+
+for i in  range (1,8):
+    y = int(input(f"ingrese el valor del dia  {i} "))
+    total = total + y
+    ventas.append(y)
+promedio = float(total) / 7
+
+
+
+print("dias que superaron el promedio ")
+for i in range (len(ventas)):
+    if ventas[i] > promedio:
+        print(i+1)
+
+
+print (f"total {total}")
+print (f"promedio {promedio}")
+print (f"ventas {ventas}")
+
+
+
+
+
+juego = []
+
+
+for i in range (1,7 ):
+    puntos = input("Quien gano A/B ").upper()
+    while puntos != "A" and puntos != "B":
+            print("Valor invalido")
+            puntos = input("Quien gano A/B ").upper()
+
+    juego.append(puntos)
+
+
+puntos_a = 0 
+puntos_b = 0 
+
+for i in range(len(juego)):
+    print(f"Ronda {i+1} puntos para {juego[i]}")
+
+    if juego[i]=="A":
+        puntos_a = puntos_a + 1
+    else:
+        puntos_b = puntos_b + 1
+
+print(f"A: {puntos_a} B: {puntos_b}")
+
+
+if puntos_a > puntos_b:
+    print("gano Grupo A")
+elif puntos_b > puntos_a:
+     print("Gano Grupo B")
+else:
+     print("Empate")
+
+
+
+
+""" mascota = {"nombre": "Molly", "especie": "Gato", "edad": 2}
+print(mascota["nombre"])
+mascota["edad"] = mascota["edad"] + 1
+mascota["color"] = "azul"
+print(mascota["edad"])
+print(mascota) """
+
+
+""" 
+precios = {"pan": 500, "leche": 3000, "huevos": 600}
+
+producto= input("ingrese el nombre del producto ").lower()
+
+if producto in precios:
+    print (f" {producto} cuesta {precios[producto]}")
+else:
+    print("No disponible") """
+
+
+
+
+producto = {}
+
+producto["nombre"] = input("ingresa el nombre del producto ").lower()
+producto["precio"] = float(input("Ingresa  el precio del producto "))
+producto["cantidad"] = int(input("Ingresa  la cantidad del producto "))
+
+
+
+producto["total"] = producto["precio"] * producto["cantidad"]
+
+if producto["total"] > 100000:
+    producto["descuento"] = producto["total"] * 0.10
+else:
+    producto["descuento"] = 0
+
+for clave, valor in producto.items():
+    print(f"{clave}: {valor}")
+
+
+
+
+
+
+
+
+precios = {"pan": 500, "leche": 3000, "huevos": 600}
+carrito= []
+total = 0
+
+producto = input("ingrese el producto: ").lower()
+
+while producto != "fin":
+    if producto in precios:
+        carrito.append(producto)
+        print(f"{producto} agregado al carrito")
+        total = total + precios[producto]
+
+
+    else:
+        print("producto no disponible")
+
+    producto = input("ingrese el producto: ").lower()
+
+
+
+
+print("Tu carrito:", carrito)
+print(total)
+
+
+
+""" def bievenida(nombre):
+    print(f"Hola, {nombre} Bienvenid@ a cadena S.A")
+
+bievenida("Yeiner")
+bievenida("Luis") """
+
+
+""" 
+def es_par(numero):
+    if numero % 2 == 0:
+        return True
+    else:
+        return False
+
+print(es_par(4))
+print(es_par(5))
+print(es_par(4))
+print(es_par(5))
+print(es_par(4))
+print(es_par(5))
+
+ """
+
+
+
+
+
+
+
+
+""" def promedio(lista):
+    suma = 0
+    for valor in lista:
+        suma= suma + valor
+    return suma / len(lista)
+
+
+print(promedio([3.5, 4.0, 3.0, 2.0]))
+print(promedio([100, 200, 300, 400, 500])) """
+
+
+
+
+
+
+
+
+def mayor(lista):
+    Mayor = 0
+
+    for numeros in lista:
+        if numeros > Mayor:
+            Mayor = numeros
+    return Mayor
+
+
+print(mayor([4, 9, 2, 7]))
+print(mayor([15, 3, 8]))
+
+
+
+def menor(lista):
+    menor = lista[0]
+
+    for numero in lista:
+        if menor > numero:
+            menor = numero
+    return menor
+
+print(menor([4,9,2,7]))
+print(menor([3,8,7]))
+
+
+
+""" def calcular_pasaje(edad, estudiante):
+    if edad < 0:
+        valor = 0
+    elif estudiante == "s":
+        valor = 1500
+    elif edad > 62:
+        valor = 1000
+    else: valor = 2800
+
+    return valor
+
+edad = int(input("Ingresa la edad "))
+estudiante = input("Es estudiante S/N ").lower()
+valor = calcular_pasaje(edad, estudiante)
+
+print(f"Valor del pasaje: {valor}") """
+
+
+
+
+
+
+
+
+
+
+""" 
+def promedio(lista):
+    suma = 0
+    for valor in lista:
+        suma= suma + valor
+    return suma / len(lista)
+
+print(promedio([3.5, 4.0, 3.0, 2.0]))
+print(promedio([100, 200, 300, 400, 500])) 
+
+
+def mayor(lista):
+    Mayor = 0
+
+    for numeros in lista:
+        if numeros > Mayor:
+            Mayor = numeros
+    return Mayor
+
+print(mayor([4, 9, 2, 7]))
+print(mayor([15, 3, 8]))
+
+
+def menor(lista):
+    menor = lista[0]
+
+    for numero in lista:
+        if menor > numero:
+            menor = numero
+    return menor
+
+print(menor([4,9,2,7]))
+print(menor([3,8,7]))
+
+
+def contar_aprobados():
+    
+    contar =  0
+    for aprob in lista:
+        if aprob >= lista[aprob]:
+            contar = contar + 1
+
+
+
+
+
+notas = []
+for aprendiz in range (1, 6):
+    notas[] = int(input(f"Ingres la nota del aprendiz {nota}"))
+
+ """
+
+
+
